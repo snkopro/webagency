@@ -475,6 +475,8 @@ footer small{margin-top:0;color:var(--t3);font-size:12.5px}
 
 /* fenêtre du héro avec une vraie capture de site */
 .ws.shotw{background:#1c241c;position:relative;overflow:hidden}
+.ws.shotw iframe.live{position:absolute;left:0;top:0;width:1440px;border:0;transform-origin:0 0;background:#07080a}
+.win:not(.front) iframe.live{pointer-events:none}
 .ws.shotw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
 
 /* dernière étape : grand appel à l'action, champs en ligne sans cadre */
@@ -861,6 +863,7 @@ const ring = () => push();
 
 /* héro : des sites d'artisans qui défilent */
 const sites = [
+  {d:'lux-electricite.fr', live:'demos/lux-electricite.html', shot:'img/lux-electricite.jpg', n:'Lux Électricité'},
   {d:'garnier-batiment.fr', shot:'img/garnier-batiment.jpg', n:'Garnier Bâtiment'},
   {d:'martin-plomberie.fr', n:'Martin & Fils', s:'Plomberie et chauffage', t:'Votre plombier, intervention rapide.', c:'Demander un devis', sv:['Dépannage','Salle de bain','Chauffage'], sb:'#f6f4ef', sf:'#1a1a1a', ac:'#e9c46a', acf:'#1a1a1a', card:'#ebe7de',
    img:'linear-gradient(180deg,rgba(10,22,30,.1),rgba(10,22,30,.75)),repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.18) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.18) 23px 24px),linear-gradient(160deg,#8fb3b8,#2c4a52)'},
@@ -869,7 +872,10 @@ const sites = [
    img:'linear-gradient(180deg,rgba(10,16,26,.05),rgba(10,16,26,.75)),radial-gradient(40% 55% at 78% 30%,rgba(255,214,102,.55),transparent 70%),linear-gradient(150deg,#2b3a52,#141c26)'}
 ];
 const lock = '<svg viewBox="0 0 10 12"><path d="M2 5V3.5a3 3 0 016 0V5h1v7H1V5zm1.3 0h3.4V3.5a1.7 1.7 0 00-3.4 0z"/></svg>';
-L('wins').innerHTML = sites.map(x => x.shot ? `<div class="win">
+const fineP = matchMedia('(pointer: fine)').matches && innerWidth > 900;
+L('wins').innerHTML = sites.map(x => x.live && fineP ? `<div class="win livew">
+  <div class="bar"><i></i><i></i><i></i><span>${lock}<b class="url">${esc(x.d)}</b></span></div>
+  <div class="ws shotw"><iframe class="shotimg live" src="${x.live}" title="Démo interactive du site ${esc(x.n)}" loading="eager"></iframe></div></div>` : x.shot ? `<div class="win">
   <div class="bar"><i></i><i></i><i></i><span>${lock}<b class="url">${esc(x.d)}</b></span></div>
   <div class="ws shotw"><img class="shotimg" src="${x.shot}" alt="Page d'accueil du site ${esc(x.n)}"></div></div>` : `<div class="win" style="--sb:${x.sb};--sf:${x.sf};--ac:${x.ac};--acf:${x.acf};--card:${x.card};--img:${x.img}">
   <div class="bar"><i></i><i></i><i></i><span>${lock}<b class="url">${esc(x.d)}</b></span></div>
@@ -877,6 +883,16 @@ L('wins').innerHTML = sites.map(x => x.shot ? `<div class="win">
   <div class="wh"><small>${esc(x.s)}</small><h4>${esc(x.t)}</h4><span>${esc(x.c)}</span></div>
   <div class="wr">${x.sv.map(v => `<div><i></i>${esc(v)}</div>`).join('')}</div></div></div>`).join('');
 const wins = [...document.querySelectorAll('#wins .win')];
+/* la démo en direct est rendue en taille bureau puis réduite pour tenir dans la fenêtre */
+const liveF = document.querySelector('#wins iframe.live');
+if (liveF) {
+  const fit = () => { const ws = liveF.parentElement, k = ws.clientWidth / 1440; liveF.style.height = (ws.clientHeight / k) + 'px'; liveF.style.transform = `scale(${k})`; };
+  new ResizeObserver(fit).observe(liveF.parentElement); fit();
+  liveF.addEventListener('load', () => setTimeout(() => setFront(), 50));
+}
+let liveBusy = 0;
+addEventListener('message', e => { if (e.data && e.data.luxBusy) liveBusy = performance.now(); });
+const setFront = () => wins.forEach((w, i) => { const f = i === order[0]; w.classList.toggle('front', f); const fr = w.querySelector('iframe.live'); if (fr && fr.contentWindow) fr.contentWindow.postMessage({lux: f ? 'show' : 'hide'}, '*'); });
 const POS = [{y: 0, scale: 1, opacity: 1}, {y: 20, scale: .95, opacity: 1}, {y: 38, scale: .9, opacity: 1}, {y: 38, scale: .9, opacity: 0}];
 const pos = i => POS[Math.min(i, 3)];
 let order = sites.map((_, i) => i);
@@ -892,6 +908,7 @@ const blank = w => { if (!G) return; gsap.set(parts(w), {y: 18, opacity: 0}); w.
 wins.forEach(blank);
 /* l'adresse se tape dans la barre, puis le site apparaît */
 const reveal = w => {
+  setFront();
   if (!G) return;
   const url = w.querySelector('.url'), full = sites[wins.indexOf(w)].d, st = {n: 0};
   url.innerHTML = '<span class="caret"></span>';
@@ -905,6 +922,8 @@ let heroOn = true;
 new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(document.querySelector('.hero'));
 const shuffle = () => {
   if (!heroOn) return gsap.delayedCall(1, shuffle);
+  const fw = wins[order[0]];
+  if (fw.classList.contains('livew') && (fw.matches(':hover') || performance.now() - liveBusy < 6000)) return gsap.delayedCall(1, shuffle);
   const front = wins[order[0]], ease = 'power3.inOut';
   order.push(order.shift());
   front.style.zIndex = wins.length + 1;
@@ -952,6 +971,7 @@ if (G) {
   let lenis = null;
   if (window.Lenis) {
     try { lenis = new Lenis({lerp: .11, wheelMultiplier: 1, smoothWheel: true}); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); ScrollTrigger.config({ignoreMobileResize: true}); lenis.stop(); } catch (e) { lenis = null; }
+    addEventListener('message', e => { if (!e.data || typeof e.data.luxWheel !== 'number') return; lenis ? lenis.scrollTo(lenis.targetScroll + e.data.luxWheel) : scrollBy(0, e.data.luxWheel); });
   }
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const t = document.querySelector(a.getAttribute('href')); if (!t) return;
