@@ -23,7 +23,8 @@
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 html{background:#FAFAF8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
+html{scroll-padding-top:80px;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .6s linear}
 #exemples,#faq{background:transparent}
 a{color:inherit}
