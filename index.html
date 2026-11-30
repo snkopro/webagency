@@ -861,6 +861,7 @@ const ring = () => push();
 
 /* héro : des sites d'artisans qui défilent */
 const sites = [
+  {d:'garnier-batiment.fr', shot:'img/garnier-batiment.jpg', n:'Garnier Bâtiment'},
   {d:'martin-plomberie.fr', n:'Martin & Fils', s:'Plomberie et chauffage', t:'Votre plombier, intervention rapide.', c:'Demander un devis', sv:['Dépannage','Salle de bain','Chauffage'], sb:'#f6f4ef', sf:'#1a1a1a', ac:'#e9c46a', acf:'#1a1a1a', card:'#ebe7de',
    img:'linear-gradient(180deg,rgba(10,22,30,.1),rgba(10,22,30,.75)),repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.18) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.18) 23px 24px),linear-gradient(160deg,#8fb3b8,#2c4a52)'},
   {d:'alba-residence.fr', shot:'img/alba-residence.jpg', n:'Alba Résidence'},
@@ -876,12 +877,13 @@ L('wins').innerHTML = sites.map(x => x.shot ? `<div class="win">
   <div class="wh"><small>${esc(x.s)}</small><h4>${esc(x.t)}</h4><span>${esc(x.c)}</span></div>
   <div class="wr">${x.sv.map(v => `<div><i></i>${esc(v)}</div>`).join('')}</div></div></div>`).join('');
 const wins = [...document.querySelectorAll('#wins .win')];
-const POS = [{y: 0, scale: 1, opacity: 1}, {y: 20, scale: .95, opacity: 1}, {y: 38, scale: .9, opacity: 1}];
-let order = [0, 1, 2];
+const POS = [{y: 0, scale: 1, opacity: 1}, {y: 20, scale: .95, opacity: 1}, {y: 38, scale: .9, opacity: 1}, {y: 38, scale: .9, opacity: 0}];
+const pos = i => POS[Math.min(i, 3)];
+let order = sites.map((_, i) => i);
 const parts = w => w.querySelectorAll('.wn > *, .wh > *, .wr > div, .shotimg');
 const place = () => order.forEach((w, i) => {
-  wins[w].style.zIndex = 3 - i;
-  const p = POS[i];
+  wins[w].style.zIndex = wins.length - i;
+  const p = pos(i);
   G ? gsap.set(wins[w], p) : (wins[w].style.transform = `translateY(${p.y}px) scale(${p.scale})`, wins[w].style.opacity = p.opacity);
 });
 place();
@@ -905,13 +907,13 @@ const shuffle = () => {
   if (!heroOn) return gsap.delayedCall(1, shuffle);
   const front = wins[order[0]], ease = 'power3.inOut';
   order.push(order.shift());
-  front.style.zIndex = 4;
+  front.style.zIndex = wins.length + 1;
   const tl = gsap.timeline({onComplete: () => gsap.delayedCall(3.6, shuffle)});
   tl.fromTo(front, {clipPath: 'inset(0% 0% 0% 0% round 16px)'}, {clipPath: 'inset(0% 0% 100% 0% round 16px)', y: -14, duration: 1, ease: 'power3.inOut'}, 0);
-  order.slice(0, 2).forEach((w, i) => { tl.to(wins[w], {...POS[i], duration: 1.1, ease}, .08 + i * .06); wins[w].style.zIndex = 3 - i; });
+  order.slice(0, -1).forEach((w, i) => { tl.to(wins[w], {...pos(i), duration: 1.1, ease}, .08 + i * .06); wins[w].style.zIndex = wins.length - i; });
   tl.add(() => reveal(wins[order[0]]), .55)
-    .add(() => { front.style.zIndex = 1; blank(front); gsap.set(front, {clipPath: 'none', y: POS[2].y + 30, scale: POS[2].scale - .03, opacity: 0}); }, 1.02)
-    .to(front, {...POS[2], duration: 1, ease: 'power3.out'}, 1.05);
+    .add(() => { front.style.zIndex = 1; blank(front); gsap.set(front, {clipPath: 'none', y: pos(wins.length - 1).y + 30, scale: pos(wins.length - 1).scale - .03, opacity: 0}); }, 1.02)
+    .to(front, {...pos(wins.length - 1), duration: 1, ease: 'power3.out'}, 1.05);
 };
 
 /* boutons : libellé qui roule */
