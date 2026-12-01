@@ -622,12 +622,12 @@ addEventListener('beforeunload', () => scrollTo(0, 0));
     <div class="phead">
       <span class="ey">Tarifs</span>
       <h2 class="d" data-split>Configurez vos options.</h2>
-      <p class="lead">Votre site sur mesure à 1 140 €, payé une fois. Ajoutez les outils qui vous apportent des clients et, si vous le souhaitez, le suivi mensuel.</p>
+      <p class="lead">Votre site sur mesure à 970 €, payé une fois. Ajoutez les outils qui vous apportent des clients et, si vous le souhaitez, le suivi mensuel.</p>
     </div>
     <div class="opts" id="opts">
     </div>
     <div class="pcta">
-      <div class="ptot" aria-live="polite"><span class="pl">Votre site</span><b><span id="ptotal">1 140</span> €</b><span class="pd" id="pdetail">Site sur mesure, sans option</span></div>
+      <div class="ptot" aria-live="polite"><span class="pl">Votre site</span><b><span id="ptotal">970</span> €</b><span class="pd" id="pdetail">Site sur mesure, sans option</span></div>
       <a class="btn" href="#contact">Continuer avec cette configuration</a>
       <p class="pnote">Tarifs indicatifs, ajustés selon votre projet.</p>
     </div>
@@ -662,9 +662,9 @@ addEventListener('beforeunload', () => scrollTo(0, 0));
         <label><span>E-mail <i class="opt-l">facultatif</i></span><input type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email"><span class="err">Cet e-mail n'est pas valide.</span></label>
         <button class="btn" type="submit" id="send">Être rappelé</button>
       </div>
-      <div class="cfgline"><span class="cl">Votre configuration</span><span id="recapLines"></span><span class="ct">Total <b id="recapTotal">1 140 €</b></span><a href="#tarifs">Modifier</a></div>
+      <div class="cfgline"><span class="cl">Votre configuration</span><span id="recapLines"></span><span class="ct">Total <b id="recapTotal">970 €</b></span><a href="#tarifs">Modifier</a></div>
       <input type="hidden" name="options" id="optField" value="">
-      <input type="hidden" name="total" id="totField" value="1 140 €">
+      <input type="hidden" name="total" id="totField" value="970 €">
       <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <p class="ok" id="ok" role="status"></p>
       <div class="done" aria-live="polite"><i>✓</i><b>Demande envoyée.</b><p id="doneTxt">On vous rappelle très vite pour valider votre configuration.</p></div>
@@ -720,7 +720,7 @@ rail.innerHTML = minis.map((x, i) => x.cta ? `
   <article class="card">
     <a class="mini next" href="#contact">
       <span class="no">${String(i + 1).padStart(2, '0')}</span>
-      <div class="nx"><div class="t">Votre site ici.</div><p>Le prochain chantier, c'est le vôtre. Un site conçu pour vous apporter des demandes, dès 1 140 €.</p><span class="pill">Lancer mon projet</span></div>
+      <div class="nx"><div class="t">Votre site ici.</div><p>Le prochain chantier, c'est le vôtre. Un site conçu pour vous apporter des demandes, dès 970 €.</p><span class="pill">Lancer mon projet</span></div>
     </a>
   </article>` : `
   <article class="card">
@@ -741,8 +741,8 @@ rail.addEventListener('scroll', () => { const m = rail.scrollWidth - rail.client
 
 /* options et total */
 const options = [
-  {id:'devis',n:'Devis en ligne guidé',d:'Quelques questions simples et vous recevez une demande déjà qualifiée.',p:250},
-  {id:'avis',n:'Demandes d\'avis Google',d:'Un message prêt à envoyer et un QR code pour récolter des avis après chaque chantier.',p:200},
+  {id:'devis',n:'Devis en ligne guidé',d:'Quelques questions simples et vous recevez une demande déjà qualifiée.',p:190},
+  {id:'avis',n:'Demandes d\'avis Google',d:'Un message prêt à envoyer et un QR code pour récolter des avis après chaque chantier.',p:120},
   {id:'entretien',n:'Suivi du site',d:'Vos nouvelles photos de chantier ajoutées chaque mois, les mises à jour et les petites modifications. Sans engagement.',p:100,m:true}
 ];
 const DEMOS = {
@@ -763,7 +763,7 @@ opts.addEventListener('click', e => {
   d.classList.toggle('open', open); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Masquer' : 'Voir un exemple'; d.closest('.oitem').classList.toggle('is-open', open);
   if (open && window.gsap && !reduce) gsap.fromTo(d.querySelectorAll('.dm > *'), {y: 14, opacity: 0}, {y: 0, opacity: 1, duration: .6, stagger: .12, delay: .15, ease: 'power3.out'});
 });
-const BASE = 1140;
+const BASE = 970;
 const totState = {v: BASE};
 let lastToggled = null;
 const update = () => {
@@ -774,11 +774,11 @@ const update = () => {
   L('optField').value = picked.map(o => o.n + (o.m ? ` (${o.p} € / mois)` : '')).join(', ');
   L('totField').value = once.toLocaleString('fr-FR') + ' €' + (mo ? ` + ${mo} € / mois` : '');
   /* la configuration suit le visiteur jusqu'au formulaire, et reste enregistrée s'il revient */
-  L('recapLines').innerHTML = '<div><span>Site sur mesure</span><b>1 140 €</b></div>' + picked.map(o => `<div><span>${esc(o.n)}</span><b>+ ${o.p} €${o.m ? ' / mois' : ''}</b></div>`).join('');
+  L('recapLines').innerHTML = '<div><span>Site sur mesure</span><b>970 €</b></div>' + picked.map(o => `<div><span>${esc(o.n)}</span><b>+ ${o.p} €${o.m ? ' / mois' : ''}</b></div>`).join('');
   L('recapTotal').textContent = total.toLocaleString('fr-FR') + ' €';
   try { localStorage.setItem('blConfig', JSON.stringify(picked.map(o => o.id))); } catch (e) {}
   const el = L('ptotal');
-  L('pdetail').innerHTML = picked.length ? `Site 1 140 € <strong>+ ${picked.length} option${picked.length > 1 ? 's' : ''}, ${extra} €</strong>` : 'Site sur mesure, sans option';
+  L('pdetail').innerHTML = picked.length ? `Site 970 € <strong>+ ${picked.length} option${picked.length > 1 ? 's' : ''}, ${extra} €</strong>` : 'Site sur mesure, sans option';
   if (window.gsap && !reduce) {
     gsap.to(totState, {v: total, duration: .6, ease: 'power3.out', overwrite: true, onUpdate: () => { el.textContent = Math.round(totState.v).toLocaleString('fr-FR'); }});
     gsap.fromTo(el.parentNode, {scale: 1.04}, {scale: 1, duration: .5, ease: 'power3.out'});
