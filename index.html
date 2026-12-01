@@ -167,36 +167,40 @@ nav.top .btn{min-height:42px;padding:0 20px;font-size:14px}
 .plan .ps{height:18%;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;border:0}
 .dim{border-radius:4px;position:absolute;left:8px;top:-9px;font:600 10.5px/1.5 "Plus Jakarta Sans";color:#fff;background:var(--acc);padding:0 6px;white-space:nowrap}
 /* le site fini */
-.final{background:#faf6ef;color:#2a2019}
-.final header{display:flex;align-items:center;gap:clamp(8px,1.4vw,18px);font-size:clamp(9px,.9vw,12px);color:#6d6156;height:9%}
-.final header b{font-size:clamp(11px,1.2vw,15px);font-weight:800;letter-spacing:-.02em;color:#2a2019;margin-right:auto}
-.final header em{font-style:normal;font-weight:700;background:#2a2019;color:#fff;border-radius:6px;padding:.6em 1em}
-.final .fr{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:4%;min-height:0}
+.final{background:#141110 url(img/atelier-roux.jpg) 60% 50%/cover no-repeat;color:#fff;padding:3.2% 4.2% 3.6%}
+.final::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,9,.86) 0%,rgba(12,10,9,.55) 42%,rgba(12,10,9,.05) 75%),linear-gradient(0deg,rgba(12,10,9,.55),rgba(12,10,9,0) 30%);pointer-events:none}
+.final>*{position:relative}
+.final header{display:flex;align-items:center;gap:clamp(8px,1.3vw,16px);font-size:clamp(8.5px,.82vw,11px);color:rgba(255,255,255,.78);height:9%}
+.final header b{font-size:clamp(11px,1.15vw,15px);font-weight:800;letter-spacing:-.05em;line-height:.8;color:#fff;margin-right:auto;text-transform:lowercase}
+.final header b::first-letter{color:#E8A15C}
+.final header em{font-style:normal;font-weight:700;background:#fff;color:#141110;border-radius:999px;padding:.65em 1.15em}
+.final header .tel{font-weight:600;color:#fff}
+.final .fr{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:4%;min-height:0}
 .final .fl{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.final .fl small{font-size:clamp(9px,.9vw,12px);font-weight:600;color:#9a6a3f}
-.final h4{margin:.5em 0 .8em;font:800 clamp(15px,2.2vw,30px)/1.04 "Plus Jakarta Sans";letter-spacing:-.04em}
-.final .fl p{margin:-.2em 0 1em;font-size:clamp(8.5px,.85vw,11.5px);line-height:1.45;color:#6d6156;max-width:30ch}
+.final .fl small{display:inline-flex;align-items:center;gap:.6em;font-size:clamp(8px,.8vw,11px);font-weight:500;color:rgba(255,255,255,.75);padding:.45em .9em;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06)}
+.final .fl small::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#E8A15C}
+.final h4{margin:.55em 0 .55em;font:700 clamp(17px,2.55vw,36px)/.98 "Plus Jakarta Sans";letter-spacing:-.05em;color:#fff}
+.final .fl p{margin:0 0 1.1em;font-size:clamp(8.5px,.85vw,11.5px);line-height:1.5;color:rgba(255,255,255,.72);max-width:32ch}
 .final .fbs{display:flex;gap:6px;flex-wrap:wrap}
-.final .fb2{font-size:clamp(9px,.95vw,12.5px);font-weight:700;border:1px solid #d9cbb8;border-radius:7px;padding:.8em 1.2em}
-.final header .tel{font-weight:700;color:#2a2019}
-.final .fb{font-size:clamp(9px,.95vw,12.5px);font-weight:700;background:#9a6a3f;color:#fff;border-radius:7px;padding:.8em 1.2em}
-.final .ph{border-radius:8px;background:linear-gradient(150deg,#d4b48c,#9a6a3f 55%,#4d3423);position:relative}
-.final .ph::after{content:"";position:absolute;inset:auto 12% 14% 12%;height:36%;background:repeating-linear-gradient(90deg,#efe2cc 0 17%,#cdb89a 17% 18.5%);border-radius:3px;opacity:.9}
-.final .sv{height:18%;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;position:relative}
-.final .sv>div:not(.o){border-radius:8px;background:#f0e7da;display:flex;align-items:center;padding:0 8%;font-size:clamp(9px,1vw,13px);font-weight:700}
+.final .fb{font-size:clamp(8.5px,.9vw,12px);font-weight:700;background:#E8A15C;color:#1a120b;border-radius:999px;padding:.85em 1.3em}
+.final .fb2{font-size:clamp(8.5px,.9vw,12px);font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);border-radius:999px;padding:.85em 1.3em}
+.final .ph{position:relative;background:none}
+.final .sv{height:15%;display:flex;align-items:center;gap:6px;position:relative}
+.final .sv>div:not(.o){display:none!important}
+.final .sv>div:not(.o){border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;padding:.7em 1.2em;font-size:clamp(8.5px,.9vw,12px);font-weight:600}
 .o{position:absolute;z-index:2;background:#fff;color:#1b1b1b;border-radius:10px;box-shadow:0 14px 34px -10px rgba(40,25,10,.35),0 0 0 1px rgba(0,0,0,.05);font-size:clamp(8.5px,.85vw,11px);line-height:1.35}
 .final header .o{position:static;box-shadow:none}
 .o small{display:block;font-size:.85em;font-weight:600;color:#888;margin-bottom:2px}
-.av{left:-9%;bottom:12%;padding:.7em .9em;display:flex;flex-direction:column}
+.av{right:4%;left:auto;top:10%;bottom:auto;padding:.65em .9em;display:flex;flex-direction:column;background:rgba(255,255,255,.92);border-radius:12px}
 .av b{color:#f5a524;letter-spacing:.08em;font-size:1.1em}
 .av span{font-weight:700}
-.dv{right:0;bottom:-2%;width:46%;padding:.9em 1em}
+.dv{right:0;bottom:-6%;width:40%;padding:.9em 1em;border-radius:14px}
 .dv b{display:block;font-size:1.1em;margin-bottom:.5em}
 .dv p{display:flex;gap:4px;margin:0 0 .7em;flex-wrap:wrap}
 .dv p span{border:1px solid #e3ddd3;border-radius:20px;padding:.25em .7em;font-weight:600}
-.dv p span.on{background:#2a2019;color:#fff;border-color:#2a2019}
+.dv p span.on{background:#141110;color:#fff;border-color:#141110}
 .dv i{display:block;height:4px;border-radius:4px;background:#eee8df;overflow:hidden}
-.dv u{display:block;height:100%;width:33%;background:#9a6a3f}
+.dv u{display:block;height:100%;width:33%;background:#E8A15C}
 .scan{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--acc);box-shadow:0 0 18px 2px rgba(37,99,235,.7);opacity:0;z-index:4}
 /* panneau des options, comme dans les tarifs */
 .opanel{position:absolute;left:-7%;bottom:0;width:min(250px,46%);background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px 8px;box-shadow:0 30px 60px -24px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.07);z-index:5}
@@ -570,9 +574,9 @@ addEventListener('beforeunload', () => scrollTo(0, 0));
             <div class="ps"><div><span class="dim">Service</span></div><div><span class="dim">Service</span></div><div><span class="dim">Service</span></div></div>
           </div>
           <div class="layer final" id="L3">
-            <header><b>Atelier Roux</b><span>Réalisations</span><span>L'atelier</span><span class="tel">04 78 52 19 30</span><em class="o" id="o-rdv">Demander un devis</em></header>
+            <header><b>atelier roux</b><span>Cuisines</span><span>Escaliers</span><span>Réalisations</span><span class="tel">04 78 52 19 30</span><em class="o" id="o-rdv">Demander un devis</em></header>
             <div class="fr">
-              <div class="fl"><small>Menuisier à Lyon depuis 2009</small><h4>Le bois massif, posé par celui qui l'a fabriqué.</h4><p>Cuisines, escaliers et placards sur mesure, fabriqués dans notre atelier.</p><div class="fbs"><span class="fb">Demander un devis</span><span class="fb2">Nos réalisations</span></div></div>
+              <div class="fl"><small>Menuisier à Lyon depuis 2009</small><h4>Cuisines et escaliers sur mesure.</h4><p>Dessinés avec vous, fabriqués dans notre atelier à Lyon, posés par la même équipe.</p><div class="fbs"><span class="fb">Demander un devis</span><span class="fb2">Nos réalisations</span></div></div>
               <div class="ph"><div class="o av" id="o-avis"><b>★★★★★</b><span>4,9 sur Google</span></div></div>
             </div>
             <div class="sv"><div>Cuisines</div><div>Escaliers</div><div>Placards</div>
