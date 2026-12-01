@@ -39,11 +39,11 @@ export default async function handler(req, res) {
       try { await fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(process.env.WHATSAPP_PHONE)}&apikey=${encodeURIComponent(process.env.CALLMEBOT_KEY)}&text=${encodeURIComponent(txt)}`); } catch (e) { console.error(e); }
     }
     // 2. réponse automatique au client, s'il a laissé son e-mail (votre option « Réponse automatique », en démonstration)
-    if (email) await send({
+    if (email) try { await send({
       from: process.env.CONTACT_FROM, to: email, reply_to: process.env.CONTACT_TO,
       subject: 'Votre demande est bien reçue',
       html: `<p>Bonjour ${esc(nom.split(' ')[0])},</p><p>Merci pour votre demande. Je vous rappelle très vite au ${esc(tel)} pour parler de votre projet.</p><p>À bientôt,<br>Mathias, Bleader</p>`
-    });
+    }); } catch (e) { console.error('Réponse automatique non envoyée', e); } // la demande est déjà arrivée chez vous, on ne bloque pas
     return res.status(200).json({ok: true});
   } catch (e) {
     console.error(e);
