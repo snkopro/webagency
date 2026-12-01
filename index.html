@@ -260,6 +260,12 @@ nav.top .btn{min-height:42px;padding:0 20px;font-size:14px}
 .pinned .mini{aspect-ratio:auto;height:min(62vh,540px)}
 .pinned .head{margin-bottom:28px}
 .pinned .arrows{display:none}
+.pinm .rail{overflow:visible;scroll-snap-type:none;padding-bottom:0}
+.pinm{padding-top:84px;padding-bottom:28px}
+.pinm .card{flex-basis:82vw}
+.pinm .mini{aspect-ratio:auto;height:min(64svh,520px)}
+.pinm .arrows{display:none}
+.pinm .head{margin-bottom:20px}
 .rail.drag{scroll-snap-type:none}
 
 /* tarifs */
@@ -1125,7 +1131,13 @@ if (G) {
     setStep(3);
     gsap.from('#browser', {y: 60, rotateX: 14, autoAlpha: 0, duration: 1.2, ease, scrollTrigger: {trigger: '#browser', start: 'top 85%'}});
     gsap.set('#prog', {scaleY: 1});
-    gsap.from('#rail .card', {x: 120, autoAlpha: 0, duration: 1.4, stagger: .1, ease, scrollTrigger: {trigger: '#rail', start: 'top 85%'}});
+    /* réalisations : sur mobile aussi, les sites défilent sur le côté quand on descend */
+    const work = L('exemples');
+    work.classList.add('pinm');
+    const dist = () => Math.max(0, rail.scrollWidth - rail.parentElement.clientWidth);
+    gsap.to(rail, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: work, start: 'top top', end: () => '+=' + dist() * 1.2, pin: true, anticipatePin: 1, scrub: .6, invalidateOnRefresh: true, onUpdate: s => setCount(s.progress)}});
+    ScrollTrigger.refresh();
+    return () => { work.classList.remove('pinm'); gsap.set(rail, {clearProps: 'all'}); };
   });
 
   /* tarifs, à propos, FAQ, formulaire */
