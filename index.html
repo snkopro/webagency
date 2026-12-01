@@ -475,7 +475,9 @@ footer small{margin-top:0;color:var(--t3);font-size:12.5px}
 
 /* fenêtre du héro avec une vraie capture de site */
 .ws.shotw{background:#1c241c;position:relative;overflow:hidden}
-.ws.shotw iframe.live{position:absolute;left:0;top:0;width:1440px;border:0;transform-origin:0 0;background:#07080a}
+.livew .ws{background:#07080a url(img/lux-electricite.jpg) center/cover no-repeat}
+.ws.shotw iframe.live{position:absolute;left:0;top:0;width:1440px;border:0;transform-origin:0 0;background:transparent;opacity:0;transition:opacity .6s}
+.ws.shotw iframe.live.ready{opacity:1}
 .win:not(.front) iframe.live{pointer-events:none}
 .ws.shotw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
 
@@ -509,6 +511,15 @@ footer small{margin-top:0;color:var(--t3);font-size:12.5px}
 @media(max-width:960px){.contact.v2 .frow{grid-template-columns:1fr 1fr}.contact.v2 .frow .btn{grid-column:1/-1;margin-top:6px}}
 @media(max-width:600px){.contact.v2 .frow{grid-template-columns:1fr}.contact.v2 .bigcta{font-size:46px}.contact.v2 .bigcta label{flex-wrap:wrap;justify-content:center}.contact.v2 .ct{margin-left:0}}
 </style>
+<script>
+/* à l'ouverture, on part toujours tout en haut de la page */
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+scrollTo(0, 0);
+addEventListener('pageshow', () => scrollTo(0, 0));
+addEventListener('load', () => { scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); });
+addEventListener('beforeunload', () => scrollTo(0, 0));
+</script>
 </head>
 <body>
 <script>document.documentElement.classList.add("js");setTimeout(()=>{if(!window.__intro){const c=document.getElementById("curtain");c&&c.remove()}},2500)</script>
@@ -586,7 +597,7 @@ footer small{margin-top:0;color:var(--t3);font-size:12.5px}
   <div class="wrap">
     <div class="head">
       <div><span class="ey">Nos réalisations</span><h2 class="d" data-split>Des sites conçus pour<br>remplir votre planning.</h2></div>
-      <div class="count"><span id="cnum">01 / 07</span><span class="pbar"><i id="pbar"></i></span>
+      <div class="count"><span id="cnum">01 / 04</span><span class="pbar"><i id="pbar"></i></span>
         <div class="arrows"><button id="prev" aria-label="Exemple précédent">←</button><button id="next" aria-label="Exemple suivant">→</button></div>
       </div>
     </div>
@@ -692,9 +703,6 @@ const minis = [
   {t:'Lux Électricité',m:'Électricien, Melun · démo',bg:'#0B0C0E',fg:'#F4F1EA',ac:'#FFD27A',tags:['Maison en 3D','Domotique'],img:'img/lux-electricite.jpg',url:'demos/lux-electricite.html'},
   {t:'Garnier Bâtiment',m:'Construction et rénovation, Seine-et-Marne · démo',bg:'#161616',fg:'#F2F2EE',ac:'#D4F23C',tags:['Rénovation','Devis gratuit'],img:'img/garnier-batiment.jpg',url:'demos/garnier-batiment.html'},
   {t:'Débit Plomberie',m:'Plombier chauffagiste, Melun · démo',bg:'#2A241E',fg:'#F6F2EC',ac:'#D8B98C',tags:['Dépannage','Salle de bain'],img:'img/debit-plomberie.jpg',url:'demos/debit-plomberie.html'},
-  {t:'Martin & Fils',m:'Plombier, Melun · démo',bg:'#14202B',fg:'#F6F4EF',ac:'#E9B949',tags:['Devis guidé','Appel en un clic'],img:'img/demo-martin-plomberie.jpg',url:'demos/martin-plomberie.html'},
-  {t:'Duval Bâtiment',m:'Entreprise générale du bâtiment, Bordeaux · démo',bg:'#2A2623',fg:'#F3F1EE',ac:'#D0662F',tags:['Rénovation','Devis guidé'],img:'img/demo-duval-batiment.jpg',url:'demos/duval-batiment.html'},
-  {t:'Lumen',m:'Électricien, Nantes · démo',bg:'#0F1720',fg:'#F2F4F7',ac:'#F6C945',tags:['Devis guidé','Avis Google'],img:'img/demo-lumen-electricite.jpg',url:'demos/lumen-electricite.html'},
   {cta:true}
 ];
 const rail = L('rail');
@@ -708,7 +716,7 @@ rail.innerHTML = minis.map((x, i) => x.cta ? `
   <article class="card">
     <div class="mini shot" style="--bg:${x.bg};background:${x.bg};color:${x.fg}">
       <span class="no">${String(i + 1).padStart(2, '0')}</span>
-      <div class="frame"><div class="fbar"><i></i><i></i><i></i></div>${x.img ? `<img src="${x.img}" alt="Page d'accueil du site ${esc(x.t)}" loading="lazy">` : `<div class="mock" style="--ac:${x.ac}"><b>${esc(x.t)}</b><span></span><span></span><em></em></div>`}</div>
+      <div class="frame"><div class="fbar"><i></i><i></i><i></i></div>${x.img ? `<img src="${x.img}" alt="Page d'accueil du site ${esc(x.t)}" loading="lazy" decoding="async">` : `<div class="mock" style="--ac:${x.ac}"><b>${esc(x.t)}</b><span></span><span></span><em></em></div>`}</div>
       <div class="info"><div><small>${esc(x.m)}</small><div class="t">${esc(x.t)}</div></div><ul>${x.tags.map(t => `<li>${esc(t)}</li>`).join('')}${x.url ? `<li class="go"><a href="${x.url}" target="_blank" rel="noopener">Voir le site ↗</a></li>` : ''}</ul></div>
     </div>
   </article>`).join('');
@@ -728,7 +736,7 @@ const options = [
   {id:'entretien',n:'Suivi du site',d:'Vos nouvelles photos de chantier ajoutées chaque mois, les mises à jour et les petites modifications. Sans engagement.',p:100,m:true}
 ];
 const DEMOS = {
-  avis: `<div class="bub out"><b>Martin &amp; Fils</b>Merci pour votre confiance. Votre avis nous aide beaucoup, il ne prend que 30 secondes.<span class="lk">Laisser un avis sur Google</span></div><div class="notif"><span class="st">★★★★★</span>Nouvel avis 5 étoiles reçu sur Google</div><small>Le message est prêt : vous l'envoyez en un clic après chaque chantier, ou le client scanne le QR code.</small>`,
+  avis: `<div class="bub out"><b>Débit Plomberie</b>Merci pour votre confiance. Votre avis nous aide beaucoup, il ne prend que 30 secondes.<span class="lk">Laisser un avis sur Google</span></div><div class="notif"><span class="st">★★★★★</span>Nouvel avis 5 étoiles reçu sur Google</div><small>Le message est prêt : vous l'envoyez en un clic après chaque chantier, ou le client scanne le QR code.</small>`,
   devis: `<p class="step">Étape 2 sur 3<i><u></u></i></p><p class="q">Quelle surface pour la salle de bain ?</p><div class="chips">${['Moins de 5 m²', '5 à 10 m²', 'Plus de 10 m²'].map((d, i) => `<span class="${i === 1 ? 'on' : ''}">${d}</span>`).join('')}</div><div class="notif">Demande reçue : salle de bain complète, 8 m², Lyon 3e, travaux au printemps.</div>`,
   entretien: `<ul class="todo"><li>Nouvelles photos de chantier ajoutées</li><li>Horaires d'ouverture mis à jour</li><li>Mises à jour de sécurité installées</li></ul><small>Vous envoyez la demande, on s'occupe du reste.</small>`
 };
@@ -868,8 +876,7 @@ const ring = () => push();
 const sites = [
   {d:'lux-electricite.fr', live:'demos/lux-electricite.html', shot:'img/lux-electricite.jpg', n:'Lux Électricité'},
   {d:'garnier-batiment.fr', shot:'img/garnier-batiment.jpg', n:'Garnier Bâtiment'},
-  {d:'martin-plomberie.fr', n:'Martin & Fils', s:'Plomberie et chauffage', t:'Votre plombier, intervention rapide.', c:'Demander un devis', sv:['Dépannage','Salle de bain','Chauffage'], sb:'#f6f4ef', sf:'#1a1a1a', ac:'#e9c46a', acf:'#1a1a1a', card:'#ebe7de',
-   img:'linear-gradient(180deg,rgba(10,22,30,.1),rgba(10,22,30,.75)),repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.18) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.18) 23px 24px),linear-gradient(160deg,#8fb3b8,#2c4a52)'},
+  {d:'debit-plomberie.fr', shot:'img/debit-plomberie.jpg', n:'Débit Plomberie'},
   {d:'alba-residence.fr', shot:'img/alba-residence.jpg', n:'Alba Résidence'},
 ];
 const lock = '<svg viewBox="0 0 10 12"><path d="M2 5V3.5a3 3 0 016 0V5h1v7H1V5zm1.3 0h3.4V3.5a1.7 1.7 0 00-3.4 0z"/></svg>';
@@ -889,7 +896,7 @@ const liveF = document.querySelector('#wins iframe.live');
 if (liveF) {
   const fit = () => { const ws = liveF.parentElement, k = ws.clientWidth / 1440; liveF.style.height = (ws.clientHeight / k) + 'px'; liveF.style.transform = `scale(${k})`; };
   new ResizeObserver(fit).observe(liveF.parentElement); fit();
-  liveF.addEventListener('load', () => setTimeout(() => setFront(), 50));
+  liveF.addEventListener('load', () => setTimeout(() => { setFront(); liveF.classList.add('ready'); }, 600));
 }
 let liveBusy = 0;
 addEventListener('message', e => { if (e.data && e.data.luxBusy) liveBusy = performance.now(); });
@@ -920,7 +927,7 @@ const reveal = w => {
 };
 /* passage fluide : le site du dessus s'efface en glissant, les autres avancent en même temps, puis il revient discrètement derrière */
 let heroOn = true;
-new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(document.querySelector('.hero'));
+new IntersectionObserver(es => { heroOn = es[0].isIntersecting; const fr = document.querySelector('#wins iframe.live'); if (fr && fr.contentWindow) fr.contentWindow.postMessage({lux: heroOn && fr.closest('.win').classList.contains('front') ? 'show' : 'hide'}, '*'); }).observe(document.querySelector('.hero'));
 const shuffle = () => {
   if (!heroOn) return gsap.delayedCall(1, shuffle);
   const fw = wins[order[0]];
@@ -971,7 +978,7 @@ if (G) {
   const ease = 'expo.out';
   let lenis = null;
   if (window.Lenis) {
-    try { lenis = new Lenis({lerp: .11, wheelMultiplier: 1, smoothWheel: true}); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); ScrollTrigger.config({ignoreMobileResize: true}); lenis.stop(); } catch (e) { lenis = null; }
+    try { lenis = new Lenis({lerp: .11, wheelMultiplier: 1, smoothWheel: true}); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(500, 33); ScrollTrigger.config({ignoreMobileResize: true}); lenis.stop(); lenis.scrollTo(0, {immediate: true, force: true}); addEventListener('load', () => lenis.scrollTo(0, {immediate: true, force: true})); } catch (e) { lenis = null; }
     addEventListener('message', e => { if (!e.data || typeof e.data.luxWheel !== 'number') return; lenis ? lenis.scrollTo(lenis.targetScroll + e.data.luxWheel) : scrollBy(0, e.data.luxWheel); });
   }
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
